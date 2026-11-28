@@ -72,7 +72,7 @@ compositor = SubResource("Compositor_820bx")
 script = ExtResource("5_3efc6")
 VoxelOctree = NodePath("../../../VoxelOctree")
 PlayerPosition = NodePath("..")
-ColliderSize = 128
+ColliderSize = 16
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_jae4j")
