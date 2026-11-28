@@ -22,7 +22,7 @@ public static class BiomeHelpers
         return (float)Math.Exp(-(depthDifference * depthDifference) / (biomeDepthSpread * biomeDepthSpread));
     }
 
-    public static Vector<float> CalculateProbability(Vector<float> depthValues, float biomeDepth, float biomeDepthSpread)
+    public static Vector<float> CalculateProbability(Vector<float> depthValues, Vector<float> temperatureValues, float biomeDepth, float biomeDepthSpread, float expectedTemperature, float temperatureSpread)
     {
         // If the biome depth spread is zero, we can treat it as a hard cutoff for the depth value.
         if (biomeDepthSpread.FuzzyEquals(0.0f, 0.001f))
@@ -31,8 +31,19 @@ public static class BiomeHelpers
             return Vector.ConditionalSelect(depthValueMask, new Vector<float>(1.0f), new Vector<float>(0.0f));
         }
 
+        // If the biome depth spread is zero, we can treat it as a hard cutoff for the depth value.
+        if (temperatureSpread.FuzzyEquals(0.0f, 0.001f))
+        {
+            var temperatureValuesMask = temperatureValues.FuzzyEquals(new Vector<float>(expectedTemperature), 0.001f);
+            return Vector.ConditionalSelect(temperatureValuesMask, new Vector<float>(1.0f), new Vector<float>(0.0f));
+        }
+
         Vector<float> depthDifference = depthValues - new Vector<float>(biomeDepth);
-        Vector<float> exponent = -(depthDifference * depthDifference) / (new Vector<float>(biomeDepthSpread * biomeDepthSpread));
-        return Vector.Exp(exponent);
+        Vector<float> depthExponent = -(depthDifference * depthDifference) / (new Vector<float>(biomeDepthSpread * biomeDepthSpread));
+
+        Vector<float> temperatureDifference = temperatureValues - new Vector<float>(expectedTemperature);
+        Vector<float> temperatureExponent = -(temperatureDifference * temperatureDifference) / (new Vector<float>(temperatureSpread * temperatureSpread));
+
+        return depthExponent * temperatureExponent;
     }
 }
