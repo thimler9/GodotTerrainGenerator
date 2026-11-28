@@ -106,17 +106,17 @@ public partial class TestVoxelOctreeRenderer : CompositorEffect
 
             if (VoxelOctree != null)
             {
-                VoxelOctree.Render(Camera.GetFrustum(), new TerrainMeshRenderDescriptor()
-                {
-                    RenderPipeline = RenderPipeline,
-                    RenderSceneDataUniformSet = RenderSceneDataUniformSet,
-                    ClearColors = ClearColors,
-                    EmptyVertexArray = EmptyVertexArray,
-                    ScreenBuffer = ScreenBuffer,
-                    Shader = TerrainShader,
-                    TerrainConstantsUniformSet = TerrainConstantsUniformSet,
-                    DirectionalLightUniformSet = DirectionalLightUniformSet,
-                });
+                //VoxelOctree.Render(Camera.GetFrustum(), new TerrainMeshRenderDescriptor()
+                //{
+                //    RenderPipeline = RenderPipeline,
+                //    RenderSceneDataUniformSet = RenderSceneDataUniformSet,
+                //    ClearColors = ClearColors,
+                //    EmptyVertexArray = EmptyVertexArray,
+                //    ScreenBuffer = ScreenBuffer,
+                //    Shader = TerrainShader,
+                //    TerrainConstantsUniformSet = TerrainConstantsUniformSet,
+                //    DirectionalLightUniformSet = DirectionalLightUniformSet,
+                //});
             }
 
         }

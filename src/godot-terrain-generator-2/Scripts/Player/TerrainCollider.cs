@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using TerrainGeneration.Application.SDFGenerator.Pipeline;
 using TerrainGeneration.Application.SDFGenerator.Pipeline.CPU;
@@ -78,7 +80,7 @@ public partial class TerrainCollider : Node
             Lod = TerrainLodAtPlayer.LodDivider,
         };
 
-		SetCollider();
+        SetCollider();
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -94,11 +96,12 @@ public partial class TerrainCollider : Node
 
 	private void SetCollider()
 	{
-        Vector3 colliderOffset = OldPlayerPosition - Vector3.One * ColliderSize / 2;
+        Vector3 colliderOffset = PlayerPosition.Position - Vector3.One * ColliderSize / 2;
         colliderOffset = (colliderOffset / TerrainLodAtPlayer.LodDivider).Floor() * TerrainLodAtPlayer.LodDivider; // Snaps the collider to the terrain gridfloat[] 
 
         float[] sdf = SDFPipelineCPU.GetSDF(colliderOffset, ColliderSize, TerrainLodAtPlayer.LodDivider);
-        Vector3[] vertices = CPUMarchingCubes.GenerateMarchingCubes(TransvoxelParameters, sdf, colliderOffset);
+
+        Vector3[] vertices = CPUMarchingCubes.GenerateMarchingCubesSIMD(TransvoxelParameters, sdf, colliderOffset);
 
 		if (CollisionShapeGeometry == null)
 		{
