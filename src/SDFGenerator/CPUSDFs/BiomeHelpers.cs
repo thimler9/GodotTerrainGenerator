@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Godot;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -10,7 +11,7 @@ namespace TerrainGeneration.Application.SDFGenerator.CPUSDFs;
 public static class BiomeHelpers
 {
 
-    public static float CalculateProbability(float depthValue, float biomeDepth, float biomeDepthSpread)
+    public static float CalculateProbability(float depthValue, float temperatureValue, float biomeDepth, float biomeDepthSpread, float expectedTemperature, float temperatureSpread)
     {
         // If the biome depth spread is zero, we can treat it as a hard cutoff for the depth value.
         if (biomeDepthSpread.FuzzyEquals(0.0f, 0.001f))
@@ -18,8 +19,19 @@ public static class BiomeHelpers
             return depthValue.FuzzyEquals(biomeDepth, 0.001f) ? 1.0f : 0.0f;
         }
 
+        // If the biome depth spread is zero, we can treat it as a hard cutoff for the depth value.
+        if (temperatureSpread.FuzzyEquals(0.0f, 0.001f))
+        {
+            return temperatureValue.FuzzyEquals(expectedTemperature, 0.001f) ? 1.0f : 0.0f;
+        }
+
         float depthDifference = depthValue - biomeDepth;
-        return (float)Math.Exp(-(depthDifference * depthDifference) / (biomeDepthSpread * biomeDepthSpread));
+        float depthExponent = -(depthDifference * depthDifference) / (biomeDepthSpread * biomeDepthSpread);
+
+        float temperatureDifference = temperatureValue - expectedTemperature;
+        float temperatureExponent = -(temperatureDifference * temperatureDifference) / (temperatureSpread * temperatureSpread);
+
+        return Mathf.Exp(depthExponent) * Mathf.Exp(temperatureExponent);
     }
 
     public static Vector<float> CalculateProbability(Vector<float> depthValues, Vector<float> temperatureValues, float biomeDepth, float biomeDepthSpread, float expectedTemperature, float temperatureSpread)
@@ -44,6 +56,6 @@ public static class BiomeHelpers
         Vector<float> temperatureDifference = temperatureValues - new Vector<float>(expectedTemperature);
         Vector<float> temperatureExponent = -(temperatureDifference * temperatureDifference) / (new Vector<float>(temperatureSpread * temperatureSpread));
 
-        return depthExponent * temperatureExponent;
+        return Vector.Exp(depthExponent) * Vector.Exp(temperatureExponent);
     }
 }

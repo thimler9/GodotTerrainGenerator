@@ -34,10 +34,13 @@ public sealed class SDF : ISDFFunctionCPU
             uint y = (i / adjustedSize) % adjustedSize;
             uint z = i / (adjustedSize * adjustedSize);
 
-            float depthValue = (float)(y * sdfParameters.Lod) + sdfParameters.ChunkOffset.Y;
-            float probability = biomeParameters.IgnoreBiome 
-                ? 1.0f 
-                : BiomeHelpers.CalculateProbability(depthValue, biomeParameters.Depth, biomeParameters.DepthSpread);
+            float probability = 1.0f;
+            if (!biomeParameters.IgnoreBiome)
+            {
+                float depthValue = (float)(y * sdfParameters.Lod) + sdfParameters.ChunkOffset.Y;
+                float temperatureValue = temperatureValues[i];
+                probability = BiomeHelpers.CalculateProbability(depthValue, temperatureValue, biomeParameters.Depth, biomeParameters.DepthSpread, biomeParameters.Temperature, biomeParameters.TemperatureSpread);
+            }
 
             float currentValue = output[i];
             float operatedValue = currentValue;
@@ -86,10 +89,13 @@ public sealed class SDF : ISDFFunctionCPU
             Vector<uint> yCoords = (indices / new Vector<uint>(adjustedSize)).Mod(new Vector<uint>(adjustedSize));
             Vector<uint> zCoords = indices / (new Vector<uint>(adjustedSize) * new Vector<uint>(adjustedSize));
 
-            Vector<float> depthValues = Vector.ConvertToSingle(yCoords * lod) + chunkOffsetY;
-            Vector<float> probabilities = biomeParameters.IgnoreBiome 
-                ? new Vector<float>(1.0f) 
-                : BiomeHelpers.CalculateProbability(depthValues, biomeParameters.Depth, biomeParameters.DepthSpread);
+            Vector<float> probabilities = Vector<float>.One;
+            if (!biomeParameters.IgnoreBiome)
+            {
+                Vector<float> depthValues = Vector.ConvertToSingle(yCoords * lod) + chunkOffsetY;
+                Vector<float> temperatureValuesVector = new Vector<float>(temperatureValues, (int)i);
+                probabilities = BiomeHelpers.CalculateProbability(depthValues, temperatureValuesVector, biomeParameters.Depth, biomeParameters.DepthSpread, biomeParameters.Temperature, biomeParameters.TemperatureSpread);
+            }
 
             // Do the operation based on the OperationType
             if (parameters.OperationType == OperationType.Add)
@@ -124,10 +130,13 @@ public sealed class SDF : ISDFFunctionCPU
             uint y = (i / adjustedSize) % adjustedSize;
             uint z = i / (adjustedSize * adjustedSize);
 
-            float depthValue = (float)(y * sdfParameters.Lod) + sdfParameters.ChunkOffset.Y;
-            float probability = biomeParameters.IgnoreBiome 
-                ? 1.0f 
-                : BiomeHelpers.CalculateProbability(depthValue, biomeParameters.Depth, biomeParameters.DepthSpread);
+            float probability = 1.0f;
+            if (!biomeParameters.IgnoreBiome)
+            {
+                float depthValue = (float)(y * sdfParameters.Lod) + sdfParameters.ChunkOffset.Y;
+                float temperatureValue = temperatureValues[i];
+                probability = BiomeHelpers.CalculateProbability(depthValue, temperatureValue, biomeParameters.Depth, biomeParameters.DepthSpread, biomeParameters.Temperature, biomeParameters.TemperatureSpread);
+            }
 
             float currentValue = output[i];
             float operatedValue = currentValue;

@@ -37,18 +37,27 @@ layout(set = 4, binding = 0, std430) restrict buffer OutputBuffer {
 } output_buffer;
 
 void main() {
-    uint adjustedSize = sdf_params.chunk_size / sdf_params.lod + 2;
+    uint adjusted_size = sdf_params.chunk_size / sdf_params.lod + 2;
 
     uvec3 id = gl_GlobalInvocationID;
-    uint array_index = id.x + id.y * adjustedSize + id.z * adjustedSize * adjustedSize;
-    if (id.x >= adjustedSize || id.y >= adjustedSize || id.z >= adjustedSize) {
+    uint array_index = id.x + id.y * adjusted_size + id.z * adjusted_size * adjusted_size;
+    if (id.x >= adjusted_size || id.y >= adjusted_size || id.z >= adjusted_size) {
         return;
     }
 
-    float depth_value = float(id.y * sdf_params.lod) + sdf_params.chunk_offset.y;
-    float probability = biome_params.params.ignore_biome == -1
-        ? 1.0
-        : biome_depth_probability(depth_value, biome_params.params.depth, biome_params.params.depth_spread);
+    float probability = 1.0;
+    if (biome_params.params.ignore_biome == -1)
+    {
+        float depth_value = float(id.y * sdf_params.lod) + sdf_params.chunk_offset.y;
+        float temperature_value = temperature_values.data[array_index];
+        probability = biome_depth_probability(depth_value, temperature_value, biome_params.params.depth, biome_params.params.depth_spread, biome_params.params.temperature, biome_params.params.temperature_spread);
+    }
+
+    if (probability <= 0.0) 
+    {
+        return;
+    }
+
     float noise_value = simplex_noise(simplex_noise_params, id, sdf_params.chunk_offset.xyz, sdf_params.lod);
     
     float current_value = output_buffer.data[array_index];

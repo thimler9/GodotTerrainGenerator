@@ -45,15 +45,24 @@ void main() {
     uint adjustedSize = sdf_params.chunk_size / sdf_params.lod + 2;
 
     uvec3 id = gl_GlobalInvocationID;
-    uint array_index = id.x + id.y * adjustedSize + id.z * adjustedSize * adjustedSize;
     if (id.x >= adjustedSize || id.y >= adjustedSize || id.z >= adjustedSize) {
         return;
     }
 
-    float depth_value = float(id.y * sdf_params.lod) + sdf_params.chunk_offset.y;
-    float probability = biome_params.params.ignore_biome == -1
-        ? 1.0
-        : biome_depth_probability(depth_value, biome_params.params.depth, biome_params.params.depth_spread);
+    uint array_index = id.x + id.y * adjustedSize + id.z * adjustedSize * adjustedSize;
+
+    float probability = 1.0;
+    if (biome_params.params.ignore_biome != -1)
+    {
+        float depth_value = float(id.y * sdf_params.lod) + sdf_params.chunk_offset.y;
+        float temperature_value = temperature_values.data[array_index];
+        probability = biome_depth_probability(depth_value, temperature_value, biome_params.params.depth, biome_params.params.depth_spread, biome_params.params.temperature, biome_params.params.temperature_spread);
+    }
+
+    if (probability <= 0.0) 
+    {
+        return;
+    }
 
     float current_value = output_buffer.data[array_index];
     float operated_value = current_value;
