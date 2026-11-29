@@ -3,10 +3,7 @@ float biome_depth_probability(float sample_depth, float sample_temperature, floa
         return sample_depth == biome_depth ? 1.0 : 0.0;
     }
 
-    if (temperature_spread == 0.0)
-    {
-        return sample_temperature == expected_temperature ? 1.0 : 0.0;
-    }
+
     
 
     float depth_difference = sample_depth - biome_depth;

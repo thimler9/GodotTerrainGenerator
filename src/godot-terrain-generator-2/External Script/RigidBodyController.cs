@@ -121,8 +121,6 @@ public partial class RigidBodyController : RigidBody3D
             _speedMultiplier * factor,
             MinSpeedMultiplier,
             MaxSpeedMultiplier);
-
-        GD.Print($"Speed multiplier: {_speedMultiplier:0.00}x");
     }
 
     public override void _IntegrateForces(PhysicsDirectBodyState3D state)

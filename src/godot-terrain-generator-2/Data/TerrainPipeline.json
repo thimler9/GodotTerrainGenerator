@@ -23,7 +23,7 @@
 			{
 				"function": "SimplexNoise",
 				"seed": 3,
-				"scale": 750.0,
+				"scale": 600.0,
 				"strength": 50.0,
 				"numOctaves": 8,
 				"frequency": 0.9,
