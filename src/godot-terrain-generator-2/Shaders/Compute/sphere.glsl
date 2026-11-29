@@ -56,7 +56,7 @@ void main() {
     uint array_index = id.x + id.y * adjusted_size + id.z * adjusted_size * adjusted_size;
 
     float probability = 1.0;
-    if (biome_params.params.ignore_biome == -1)
+    if (biome_params.params.ignore_biome != -1)
     {
         float depth_value = float(id.y * sdf_params.lod) + sdf_params.chunk_offset.y;
         float temperature_value = temperature_values.data[array_index];

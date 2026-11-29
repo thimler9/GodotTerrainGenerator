@@ -262,7 +262,16 @@ public partial class TestSphereSDF : Node
 
     private void ComputeCPUSDF(ISDFFunctionCPU sdf, SDFParametersCPU sdfParametersCPU, SphereParameters sphereParameters, BiomeParametersCPU biomeParameters, float[] output)
     {
-        float[] temperatureValues = new float[1];
+        float[] temperatureValues;
+
+        if (biomeParameters.IgnoreBiome)
+        {
+            temperatureValues = new float[1];
+        }
+        else
+        {
+            temperatureValues = new float[output.Length];
+        }
         sdf.Dispatch(sphereParameters, sdfParametersCPU, biomeParameters, temperatureValues, output);
     }
 

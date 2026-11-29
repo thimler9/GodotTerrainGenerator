@@ -59,6 +59,7 @@ script = ExtResource("3_3efc6")
 Camera = NodePath("Camera3D")
 MoveSpeed = 10.0
 MouseSensitivity = 0.001
+FreeCamMode = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player/RigidBody3D"]
 shape = SubResource("CapsuleShape3D_3efc6")
