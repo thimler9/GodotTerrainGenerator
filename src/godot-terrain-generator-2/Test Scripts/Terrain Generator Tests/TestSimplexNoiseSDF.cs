@@ -309,7 +309,16 @@ public partial class TestSimplexNoiseSDF : Node
 
     private void ComputeCPUSDF(ISDFFunctionCPU sdf, SDFParametersCPU sdfParametersCPU, SimplexNoiseParameters parameters, BiomeParametersCPU biomeParameters, float[] output)
     {
-        float[] temperatureValues = new float[1];
+        float[] temperatureValues;
+
+        if (biomeParameters.IgnoreBiome)
+        {
+            temperatureValues = new float[1];
+        }
+        else
+        {
+            temperatureValues = new float[output.Length];
+        }
         sdf.Dispatch(parameters, sdfParametersCPU, biomeParameters, temperatureValues, output);
     }
 

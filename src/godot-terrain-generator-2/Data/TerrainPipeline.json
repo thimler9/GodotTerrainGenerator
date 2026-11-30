@@ -16,15 +16,25 @@
 	"temperature": {
 		"sdf": [
 			{
+				"function": "Constant",
+				"value": 0,
+				"operatureType": "Set"
+			},
+			{
 				"function": "SimplexNoise",
 				"seed": 3,
-				"scale": 750.0,
-				"strength": 1.0,
+				"scale": 600.0,
+				"strength": 50.0,
 				"numOctaves": 8,
 				"frequency": 0.9,
 				"amplitude": 1.0,
 				"lacunarity": 2.5,
 				"gain": 0.35
+			},
+			{
+				"function": "Constant",
+				"value": 50,
+				"operatureType": "Add"
 			}
 		]
 	},
@@ -46,8 +56,8 @@
 		},
 		{
 			"name":  "Biome 1",
-			"temperature": 30,
-			"temperatureSpread": 30,
+			"temperature": 15,
+			"temperatureSpread": 20,
 			"depth": -1500.0,
 			"depthSpread": 500,
 			"ignoreBiome": false,
@@ -67,7 +77,7 @@
 		},
 		{
 			"name":  "Biome 2",
-			"temperature": 30,
+			"temperature": 75,
 			"temperatureSpread": 30,
 			"depth": 0.0,
 			"depthSpread": 500,

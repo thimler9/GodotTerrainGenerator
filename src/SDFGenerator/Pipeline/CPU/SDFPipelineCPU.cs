@@ -1,8 +1,9 @@
+using Godot;
 using System;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using Godot;
+using System.Security.Cryptography;
 using TerrainGeneration.Application.SDFGenerator.Abstractions.Pipeline;
 using TerrainGeneration.Application.SDFGenerator.CPU;
 
@@ -22,6 +23,9 @@ public sealed class SDFPipelineCPU
     // These are used to get the temperature values since they don't depend on biome and temperature values
     private float[] DummyTemperatureValues = new float[1];
     private BiomeParametersCPU DummyBiomeParameters = new BiomeParametersCPU(0f, 0f, 0f, 0f, true);
+
+    // Parameters for getting the temperature at a point
+    private float[] TemperatureAtPoint = new float[3 * 3 * 3]; // It's 3^3 because chunkSize = 1 lod = 1 -> ((chunkSize / lod) + 2)^3
 
     public SDFPipelineCPU(
         TemperatureDescriptorCPU temperature,
@@ -109,6 +113,29 @@ public sealed class SDFPipelineCPU
         }
 
         return Output;
+    }
+
+    public float GetTemperatureAtPosition(Vector3 position)
+    {
+        SDFParametersCPU sdfParameters = new SDFParametersCPU(position, 1, 1);
+
+        foreach (ISDFPipelineStageCPU stage in Temperature.Sdfs)
+        {
+            if (!sdfsByFunction.TryGetValue(stage.Function, out ISDFFunctionCPU? sdfFunction))
+            {
+                throw new InvalidOperationException($"No CPU SDF registered for pipeline function '{stage.Function}'.");
+            }
+
+            sdfFunction.Dispatch(
+                stage.CreateParameters(),
+                sdfParameters,
+                DummyBiomeParameters,
+                DummyTemperatureValues,
+                TemperatureAtPoint
+            );
+        }
+
+        return TemperatureAtPoint[0];
     }
 
     private static IReadOnlyDictionary<string, ISDFFunctionCPU> DiscoverSdfs()

@@ -301,8 +301,18 @@ public partial class TestConstantSDF : Node
 
     private void ComputeCPUSDF(ISDFFunctionCPU sdf, SDFParametersCPU sdfParametersCPU, ConstantParameters constantParameters, BiomeParametersCPU biomeParameters, float[] output)
     {
-        float[] temperatureValues = new float[1];
-        sdf.Dispatch(constantParameters, sdfParametersCPU, biomeParameters, temperatureValues, output);
+        float[] temperatureValues;
+
+        if (biomeParameters.IgnoreBiome)
+        {
+            temperatureValues = new float[1];
+        }
+        else
+        {
+            temperatureValues = new float[output.Length];
+        }
+
+            sdf.Dispatch(constantParameters, sdfParametersCPU, biomeParameters, temperatureValues, output);
     }
 
     private void ComputeGPUSDF(RenderingDevice rd, uint chunkSize, uint lod, ISDFShader shader, SDFParametersGPU sDFParameters, ISDFShaderParameters constantShaderParameters, BiomeParametersGPU biomeParameters, ComputeBuffer outputBuffer)

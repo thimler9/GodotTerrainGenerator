@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://caf06yovglm4k"]
+[gd_scene load_steps=7 format=3 uid="uid://caf06yovglm4k"]
 
 [ext_resource type="Script" uid="uid://l6n6oy63rv4n" path="res://FpsText.cs" id="1_nf8jx"]
 [ext_resource type="Script" uid="uid://ib7gf7d03cpb" path="res://Scripts/UI/DebugScripts/EventsInQueueDebugText.cs" id="2_masxj"]
 [ext_resource type="Script" uid="uid://ddotjmvc28e6m" path="res://Scripts/UI/DebugScripts/PlayerLocationDebugText.cs" id="2_wrwxb"]
+[ext_resource type="Script" uid="uid://t574s5a5tf1n" path="res://Scripts/UI/DebugScripts/TemperatureDebugText.cs" id="3_p4e26"]
 [ext_resource type="Script" uid="uid://cw1ss35h5o7in" path="res://Scripts/UI/DebugScripts/RemakeOctree.cs" id="4_3qyho"]
 [ext_resource type="Script" uid="uid://bjtw8m1i21idj" path="res://Scripts/UI/DebugScripts/PauseQueue.cs" id="4_p4e26"]
 
@@ -52,6 +53,17 @@ offset_top = 1.0
 offset_right = 227.0
 offset_bottom = 34.0
 script = ExtResource("2_wrwxb")
+
+[node name="Temeprature" type="Panel" parent="Game Info Container"]
+layout_mode = 2
+
+[node name="Temperature Text" type="Label" parent="Game Info Container/Temeprature"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 227.0
+offset_bottom = 34.0
+script = ExtResource("3_p4e26")
 
 [node name="Events in Queue" type="Panel" parent="Game Info Container"]
 layout_mode = 2

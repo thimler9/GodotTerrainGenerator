@@ -54,11 +54,17 @@ void main() {
     uint operation = sphere_params.operation;
 
     uint array_index = id.x + id.y * adjusted_size + id.z * adjusted_size * adjusted_size;
-    float depth_value = float(id.y * sdf_params.lod) + sdf_params.chunk_offset.y;
-    float probability = biome_params.params.ignore_biome == -1
-        ? 1.0
-        : biome_depth_probability(depth_value, biome_params.params.depth, biome_params.params.depth_spread);
-    if (probability <= 0.0) {
+
+    float probability = 1.0;
+    if (biome_params.params.ignore_biome != -1)
+    {
+        float depth_value = float(id.y * sdf_params.lod) + sdf_params.chunk_offset.y;
+        float temperature_value = temperature_values.data[array_index];
+        probability = biome_depth_probability(depth_value, temperature_value, biome_params.params.depth, biome_params.params.depth_spread, biome_params.params.temperature, biome_params.params.temperature_spread);
+    }
+
+    if (probability <= 0.0) 
+    {
         return;
     }
 
